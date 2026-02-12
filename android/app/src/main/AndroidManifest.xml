@@ -1,8 +1,22 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<!--  권한설정  -->
+  <uses-permission android:name="android.permission.CAMERA" /> // 카메라
+  <!-- <uses-permission android:name="android.permission.RECORD_AUDIO" /> // 음성녹음 -->
+  <!-- <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> 스토리지 -->
     <application
         android:label="accessbility_service"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+        <!--  접근성 서비스  -->
+  <application>
+    <service android:name=".MyAccessibilityService"
+        android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+        android:label="@string/accessibility_service_label">
+      <intent-filter>
+        <action android:name="android.accessibilityservice.AccessibilityService" />
+      </intent-filter>
+    </service>
+  </application>
         <activity
             android:name=".MainActivity"
             android:exported="true"
