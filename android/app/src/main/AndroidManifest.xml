@@ -7,16 +7,7 @@
         android:label="accessbility_service"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
-        <!--  접근성 서비스  -->
-  <application>
-    <service android:name=".MyAccessibilityService"
-        android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
-        android:label="@string/accessibility_service_label">
-      <intent-filter>
-        <action android:name="android.accessibilityservice.AccessibilityService" />
-      </intent-filter>
-    </service>
-  </application>
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -37,8 +28,30 @@
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
+                <!-- Intent 기능 사용할때 -->
+                 <action android:name="android.intent.action.VIEW" />
+                  <category android:name="android.intent.category.DEFAULT" />
+                  <category android:name="android.intent.category.BROWSABLE" />
+                  <data android:scheme="myapp" android:host="open" />
             </intent-filter>
         </activity>
+
+
+          <!-- 접근성 서비스 -->
+          <service
+              android:name=".MyAccessibilityService"
+              android:exported="true"
+              android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
+              android:label="@string/app_name">
+              <intent-filter>
+                  <action android:name="android.accessibilityservice.AccessibilityService" />
+              </intent-filter>
+              <meta-data
+                  android:name="android.accessibilityservice"
+                  android:resource="@xml/accessibility_service_config" />
+          </service>
+
+
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data
